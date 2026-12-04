@@ -3,28 +3,17 @@ import { Metadata } from 'next';
 import Image from 'next/image';
 import { MessageSquare, Phone, MapPin, Clock, Mail } from 'lucide-react';
 import { getWhatsAppLink, getPhoneLink, LOCATION } from '@/lib/contact-config';
-import Script from 'next/script';
+import { JsonLd } from '@/components/seo/json-ld';
+import { buildPageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: "Contacto | Agenda tu Cita con el Dr. Willmer Obregón en Medellín",
-  description: "Agenda tu cita con el Dr. Willmer Obregón, médico internista en Medellín. Atención rápida por WhatsApp o teléfono. Consultas presenciales y virtuales disponibles.",
-  alternates: {
-    canonical: "https://internistamedellin.com/contacto",
-  },
-  openGraph: {
-    title: "Contacto | Agenda tu Cita con el Dr. Willmer Obregón en Medellín",
-    description: "Agenda tu cita con el Dr. Willmer Obregón, médico internista en Medellín. Atención rápida por WhatsApp o teléfono.",
-    url: "https://internistamedellin.com/contacto",
-    images: [
-      {
-        url: "/dr-willmer-obregon-medico-internista-en-medellin.jpg",
-        width: 1200,
-        height: 630,
-        alt: "Dr. Willmer Obregón, médico internista en Medellín - contacto y citas",
-      },
-    ],
-  },
-};
+export const metadata: Metadata = buildPageMetadata({
+  title: "Agenda tu Cita en Medellín | Dr. Willmer Obregón",
+  description:
+    "Programa tu cita presencial en Belén La Palma, Medellín, o consulta virtual con el Dr. Willmer Obregón. Horarios, ubicación en Biencrecer y WhatsApp directo.",
+  path: "/contacto",
+  image: "/Instalaciones del Centro Medico Biencrecer.jpg",
+  imageAlt: "Instalaciones del Centro Médico Biencrecer en Belén La Palma, Medellín",
+});
 
 const ContactPage = () => {
   const schemaData = {
@@ -43,8 +32,8 @@ const ContactPage = () => {
     },
     "geo": {
       "@type": "GeoCoordinates",
-      "latitude": "6.2518",
-      "longitude": "-75.5636"
+      "latitude": 6.228775303053171,
+      "longitude": -75.6022137220876
     },
     "sameAs": ["https://internistamedellin.com"],
     "image": "https://internistamedellin.com/Wilmer_Obregon_Logo.png",
@@ -72,13 +61,8 @@ const ContactPage = () => {
 
   return (
     <div className="bg-[#F8FAFC]">
-      <Script
-        id="medical-schema"
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaData) }}
-        strategy="afterInteractive"
-      />
-      <main className="container pt-16 pb-16 md:pt-24">
+      <JsonLd id="medical-schema" data={schemaData} />
+      <div className="container pt-16 pb-16 md:pt-24">
         {/* Header */}
         <header className="mb-12">
           <h1 className="text-4xl md:text-5xl font-bold text-[#0F172A] leading-tight mb-4">
@@ -266,7 +250,7 @@ const ContactPage = () => {
             <div className="pointer-events-none absolute -right-12 -top-12 h-48 w-48 rounded-full bg-[#00B4B4]/5 blur-3xl" />
           </div>
         </section>
-      </main>
+      </div>
     </div>
   );
 };

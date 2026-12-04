@@ -2,7 +2,7 @@ import { MetadataRoute } from 'next';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = 'https://internistamedellin.com';
-  const lastModified = new Date('2026-07-18');
+  const lastModified = new Date('2026-12-04');
 
   return [
     {
@@ -139,18 +139,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'monthly',
       priority: 0.8,
       images: [`${baseUrl}/servicio-mapa-medellin.jpg`],
-    },
-    {
-      url: `${baseUrl}/politica-de-datos`,
-      lastModified,
-      changeFrequency: 'yearly',
-      priority: 0.3,
-    },
-    {
-      url: `${baseUrl}/terminos-y-condiciones`,
-      lastModified,
-      changeFrequency: 'yearly',
-      priority: 0.3,
     },
   ];
 }

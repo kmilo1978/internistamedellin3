@@ -1,6 +1,5 @@
 import React from 'react';
 import { Metadata } from 'next';
-import Script from 'next/script';
 import Image from 'next/image';
 import { MessageSquare, Phone, Mail, MapPin, Clock, CircleCheck as CheckCircle2 } from 'lucide-react';
 import CtaBanner from "@/components/sections/cta-banner";
@@ -14,14 +13,17 @@ import {
 } from "@/components/ui/accordion";
 import MedicalDisclaimer from '@/components/ui/medical-disclaimer';
 import RelatedServices from '@/components/ui/related-services';
+import { JsonLd } from '@/components/seo/json-ld';
+import { buildPageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: "Asma, EPOC y Enfermedades Pulmonares | Dr. Obregón",
-  description: "Manejo especializado de asma, EPOC y tos crónica en Medellín con el Dr. Willmer Obregón. Recupera tu capacidad respiratoria con tratamiento basado en evidencia. Agenda por WhatsApp.",
-  alternates: {
-    canonical: "https://internistamedellin.com/servicios/consulta-medicina-interna/enfermedades-pulmonares",
-  },
-};
+export const metadata: Metadata = buildPageMetadata({
+  title: "Asma, EPOC y Tos Crónica en Medellín | Dr. Willmer Obregón",
+  description:
+    "Diagnóstico diferencial de disnea, tos persistente, asma y EPOC en Medellín mediante evaluación clínica, espirometría y terapia inhalada ajustada.",
+  path: "/servicios/consulta-medicina-interna/enfermedades-pulmonares",
+  image: "/enfermedades-pulmonares copy.jpg",
+  imageAlt: "Tratamiento de asma, EPOC y enfermedades pulmonares en Medellín",
+});
 
 const faqs = [
   {
@@ -81,11 +83,25 @@ const EnfermedadesPulmonaresPage = () => {
     "bodyLocation": "Pulmones"
   };
 
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": faqs.map(faq => ({
+      "@type": "Question",
+      "name": faq.question,
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": faq.answer
+      }
+    }))
+  };
+
   return (
     <div className="bg-[#F8FAFC]">
-      <Script id="breadcrumb-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} strategy="afterInteractive" />
-      <Script id="procedure-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(procedureSchema) }} strategy="afterInteractive" />
-      <main className="container pt-16 pb-16 md:pt-24">
+      <JsonLd id="breadcrumb-schema" data={breadcrumbSchema} />
+      <JsonLd id="procedure-schema" data={procedureSchema} />
+      <JsonLd id="faq-schema" data={faqSchema} />
+      <div className="container pt-16 pb-16 md:pt-24">
         <header className="mb-12">
           <p className="text-sm font-semibold text-[#1080A0] uppercase tracking-wider mb-2">Medicina Interna</p>
           <h1 className="text-4xl md:text-5xl font-bold text-[#0F172A] leading-tight mb-6">
@@ -364,7 +380,7 @@ const EnfermedadesPulmonaresPage = () => {
             </section>
           </aside>
         </div>
-      </main>
+      </div>
 
       <CtaBanner />
     </div>

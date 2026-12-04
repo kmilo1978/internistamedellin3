@@ -1,5 +1,4 @@
 import { Metadata } from 'next';
-import Script from 'next/script';
 import Image from 'next/image';
 import Link from 'next/link';
 import { MessageSquare, Phone, MapPin, Clock, CircleCheck as CheckCircle2, ArrowRight } from 'lucide-react';
@@ -13,60 +12,63 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import MedicalDisclaimer from '@/components/ui/medical-disclaimer';
+import { JsonLd } from '@/components/seo/json-ld';
+import { buildPageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: "Infiltraciones y ViscosuplementaciÓn Rodilla | MedellÍn",
-  description: "Infiltraciones para dolor articular y viscosuplementaciÃ³n en MedellÃ­n. Alivia tu rodilla hoy. Agenda por WhatsApp.",
-  alternates: {
-    canonical: "https://internistamedellin.com/servicios/viscosuplementacion-para-rodilla",
-  },
-};
+export const metadata: Metadata = buildPageMetadata({
+  title: "Infiltraciones y Viscosuplementación Rodilla Medellín",
+  description:
+    "Alivio del dolor de rodilla y artrosis en Medellín mediante infiltraciones guiadas y viscosuplementación ambulatoria con recuperación el mismo día.",
+  path: "/servicios/viscosuplementacion-para-rodilla",
+  image: "/vizcosuplementacion-rodillas.jpg",
+  imageAlt: "Infiltraciones médicas y viscosuplementación para rodilla en Medellín",
+});
 
 const faqs = [
   {
-    question: "Â¿QuÃ© son las infiltraciones y viscosuplementaciÃ³n?",
-    answer: "Son procedimientos mÃ­nimamente invasivos que consisten en la colocaciÃ³n de un anestÃ©sico junto con una sustancia adicional (corticoide, bioreguladores, Ã¡cido hialurÃ³nico o plasma rico en plaquetas) directamente en el punto crÃ­tico del dolor o dentro de la articulaciÃ³n. El objetivo es calmar el dolor de forma inmediata y mediata, permitiendo que el paciente inicie terapias fÃ­sicas de rehabilitaciÃ³n."
+    question: "¿Qué son las infiltraciones y viscosuplementación?",
+    answer: "Son procedimientos mínimamente invasivos que consisten en la colocación de un anestésico junto con una sustancia adicional (corticoide, bioreguladores, ácido hialurónico o plasma rico en plaquetas) directamente en el punto crítico del dolor o dentro de la articulación. El objetivo es calmar el dolor de forma inmediata y mediata, permitiendo que el paciente inicie terapias físicas de rehabilitación."
   },
   {
-    question: "Â¿CuÃ¡les son los principales puntos donde se aplican infiltraciones?",
-    answer: "Se pueden aplicar en tendones y articulaciones de: hombro, codo, muÃ±eca, rodilla, mÃºsculos, tobillo, talÃ³n y fascia plantar. Cada punto se selecciona segÃºn la evaluaciÃ³n clÃ­nica y los sÃ­ntomas del paciente."
+    question: "¿Cuáles son los principales puntos donde se aplican infiltraciones?",
+    answer: "Se pueden aplicar en tendones y articulaciones de: hombro, codo, muñeca, rodilla, músculos, tobillo, talón y fascia plantar. Cada punto se selecciona según la evaluación clínica y los síntomas del paciente."
   },
   {
-    question: "Â¿CuÃ¡ntas sesiones se requieren?",
-    answer: "Depende de la condiciÃ³n y el tipo de infiltraciÃ³n. Algunos casos requieren una sola aplicaciÃ³n, mientras que otros necesitan un ciclo de 2 a 5 inyecciones espaciadas semanalmente o cada dos semanas. Se determina en la consulta inicial."
+    question: "¿Cuántas sesiones se requieren?",
+    answer: "Depende de la condición y el tipo de infiltración. Algunos casos requieren una sola aplicación, mientras que otros necesitan un ciclo de 2 a 5 inyecciones espaciadas semanalmente o cada dos semanas. Se determina en la consulta inicial."
   },
   {
-    question: "Â¿CuÃ¡nto tiempo duran los efectos?",
-    answer: "Generalmente, los efectos se pueden sentir inmediatamente y persisten durante varios meses (entre 3 y 12 meses segÃºn el tipo de sustancia y la condiciÃ³n). Se realiza seguimiento para evaluar necesidad de reinfiltraciÃ³n."
+    question: "¿Cuánto tiempo duran los efectos?",
+    answer: "Generalmente, los efectos se pueden sentir inmediatamente y persisten durante varios meses (entre 3 y 12 meses según el tipo de sustancia y la condición). Se realiza seguimiento para evaluar necesidad de reinfiltración."
   },
   {
-    question: "Â¿Es un procedimiento doloroso?",
-    answer: "Es generalmente bien tolerado. El anestÃ©sico local minimiza molestias durante la inyecciÃ³n. Muchos pacientes refieren sensaciÃ³n de presiÃ³n mÃ¡s que dolor. El procedimiento es rÃ¡pido, durando solo algunos minutos."
+    question: "¿Es un procedimiento doloroso?",
+    answer: "Es generalmente bien tolerado. El anestésico local minimiza molestias durante la inyección. Muchos pacientes refieren sensación de presión más que dolor. El procedimiento es rápido, durando solo algunos minutos."
   },
   {
-    question: "Â¿CuÃ¡les son los beneficios de las infiltraciones?",
-    answer: "Alivio inmediato y prolongado del dolor, reducciÃ³n de inflamaciÃ³n, mejora de la movilidad articular, evita o retrasa cirugÃ­a, permite iniciar rehabilitaciÃ³n fÃ­sica efectiva, y es un procedimiento ambulatorio con mÃ­nimo tiempo de recuperaciÃ³n."
+    question: "¿Cuáles son los beneficios de las infiltraciones?",
+    answer: "Alivio inmediato y prolongado del dolor, reducción de inflamación, mejora de la movilidad articular, evita o retrasa cirugía, permite iniciar rehabilitación física efectiva, y es un procedimiento ambulatorio con mínimo tiempo de recuperación."
   },
   {
-    question: "Â¿Hay contraindicaciones?",
-    answer: "Se evalÃºa en cada caso, pero generalmente se evita con infecciones activas en la zona, ciertos trastornos de coagulaciÃ³n, alergia a componentes, embarazo o lactancia. Se hace evaluaciÃ³n completa antes del procedimiento."
+    question: "¿Hay contraindicaciones?",
+    answer: "Se evalúa en cada caso, pero generalmente se evita con infecciones activas en la zona, ciertos trastornos de coagulación, alergia a componentes, embarazo o lactancia. Se hace evaluación completa antes del procedimiento."
   },
   {
-    question: "Â¿CuÃ¡l es el tiempo de recuperaciÃ³n?",
-    answer: "Es mÃ­nimo. Puede retornarse a actividades normales el mismo dÃ­a, aunque se recomienda evitar actividades intensas las primeras 24-48 horas. La mayorÃ­a de pacientes mejoran progresivamente en los dÃ­as siguientes."
+    question: "¿Cuál es el tiempo de recuperación?",
+    answer: "Es mínimo. Puede retornarse a actividades normales el mismo día, aunque se recomienda evitar actividades intensas las primeras 24-48 horas. La mayoría de pacientes mejoran progresivamente en los días siguientes."
   }
 ];
 
 const ViscosuplementacionRodillaPage = () => {
   const infiltrationSites = [
     { area: "Hombro", icon: "💪" },
-    { area: "Codo", icon: "ð" },
-    { area: "MuÃ±eca", icon: "ðï¸" },
-    { area: "Rodilla", icon: "ð¦µ" },
-    { area: "Tobillo", icon: "ð¦¶" },
-    { area: "TalÃ³n", icon: "👠" },
+    { area: "Codo", icon: "🦾" },
+    { area: "Muñeca", icon: "✋" },
+    { area: "Rodilla", icon: "🦵" },
+    { area: "Tobillo", icon: "🦶" },
+    { area: "Talón", icon: "👠" },
     { area: "Fascia Plantar", icon: "🌊" },
-    { area: "Tendones y MÃºsculos", icon: "💪" },
+    { area: "Tendones y Músculos", icon: "💪" },
   ];
 
   const breadcrumbSchema = {
@@ -74,22 +76,20 @@ const ViscosuplementacionRodillaPage = () => {
     "@type": "BreadcrumbList",
     "itemListElement": [
       { "@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://internistamedellin.com" },
-      { "@type": "ListItem", "position": 2, "name": "Infiltraciones y ViscosuplementaciÃ³n", "item": "https://internistamedellin.com/servicios/viscosuplementacion-para-rodilla" }
+      { "@type": "ListItem", "position": 2, "name": "Infiltraciones y Viscosuplementación", "item": "https://internistamedellin.com/servicios/viscosuplementacion-para-rodilla" }
     ]
   };
 
   const procedureSchema = {
     "@context": "https://schema.org",
     "@type": "MedicalProcedure",
-    "name": "Infiltraciones y ViscosuplementaciÃ³n de Rodilla",
-    "description": "Procedimientos mÃ­nimamente invasivos para el manejo efectivo del dolor crÃ³nico, viscosuplementaciÃ³n y dolor articular.",
+    "name": "Infiltraciones y Viscosuplementación de Rodilla",
+    "description": "Procedimientos mínimamente invasivos para el manejo efectivo del dolor crónico, viscosuplementación y dolor articular.",
     "url": "https://internistamedellin.com/servicios/viscosuplementacion-para-rodilla",
-    "provider": { "@type": "MedicalBusiness", "name": "Dr. Willmer ObregÃ³n - Medicina Interna", "url": "https://internistamedellin.com" },
-    "procedureType": "InfiltraciÃ³n articular",
+    "provider": { "@type": "MedicalBusiness", "name": "Dr. Willmer Obregón - Medicina Interna", "url": "https://internistamedellin.com" },
+    "procedureType": "Infiltración articular",
     "bodyLocation": "Rodilla"
   };
-
-  
 
   const faqSchema = {
     "@context": "https://schema.org",
@@ -103,19 +103,21 @@ const ViscosuplementacionRodillaPage = () => {
       }
     }))
   };
-return (
+
+  return (
     <div className="bg-[#F8FAFC]">
-      <Script id="breadcrumb-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} strategy="afterInteractive" />
-      <Script id="procedure-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(procedureSchema) }} strategy="afterInteractive" />
-      <main className="container pt-16 pb-16 md:pt-24">
+      <JsonLd id="breadcrumb-schema" data={breadcrumbSchema} />
+      <JsonLd id="procedure-schema" data={procedureSchema} />
+      <JsonLd id="faq-schema" data={faqSchema} />
+      <div className="container pt-16 pb-16 md:pt-24">
         {/* Header */}
         <header className="mb-12">
           <p className="text-sm font-semibold text-[#1080A0] uppercase tracking-wider mb-2">Servicios</p>
           <h1 className="text-4xl md:text-5xl font-bold text-[#0F172A] leading-tight mb-6">
-            Infiltraciones y ViscosuplementaciÃ³n de Rodilla en MedellÃ­n
+            Infiltraciones y Viscosuplementación de Rodilla en Medellín
           </h1>
           <p className="text-lg text-[#475569] leading-relaxed">
-            Realizamos procedimientos mÃ­nimamente invasivos para el tratamiento del dolor articular de rodilla, incluyendo infiltraciones terapÃ©uticas y viscosuplementaciÃ³n, orientados a mejorar la funciÃ³n y calidad de vida del paciente.
+            Realizamos procedimientos mínimamente invasivos para el tratamiento del dolor articular de rodilla, incluyendo infiltraciones terapéuticas y viscosuplementación, orientados a mejorar la función y calidad de vida del paciente.
           </p>
         </header>
 
@@ -123,7 +125,7 @@ return (
         <figure className="relative mb-12 h-[300px] overflow-hidden rounded-[2rem] border-2 border-[#E2E8F0] bg-white/70 shadow-sm md:h-[450px]">
           <Image
             src="/vizcosuplementacion-rodillas.jpg"
-            alt="Infiltraciones mÃ©dicas y viscosuplementaciÃ³n para dolor articular de rodilla en MedellÃ­n"
+            alt="Infiltraciones médicas y viscosuplementación para dolor articular de rodilla en Medellín"
             fill
             className="object-cover object-center"
             sizes="100vw"
@@ -136,23 +138,23 @@ return (
           {/* Main Article */}
           <article className="rounded-[2rem] border-2 border-[#E2E8F0] bg-white/70 p-8 md:p-10 shadow-sm backdrop-blur-md">
             <h2 className="text-2xl md:text-3xl font-bold text-[#0F172A] mb-6 leading-snug">
-              Â¿QuÃ© son las infiltraciones mÃ©dicas?
+              ¿Qué son las infiltraciones médicas?
             </h2>
             <div className="text-[#475569] space-y-4 mb-10 leading-relaxed text-left">
               <p>
-                Las infiltraciones son inyecciones especiales que alivian el dolor articular. El doctor inyecta un anestÃ©sico (medicamento que duerme la zona) junto con una sustancia curativa directamente donde duele.
+                Las infiltraciones son inyecciones especiales que alivian el dolor articular. El doctor inyecta un anestésico (medicamento que duerme la zona) junto con una sustancia curativa directamente donde duele.
               </p>
               <p>
-                Ofrecemos 4 tipos de sustancias terapÃ©uticas:
+                Ofrecemos 4 tipos de sustancias terapéuticas:
               </p>
               <ul className="list-disc list-inside space-y-2 ml-2">
-                <li><strong>Corticoides:</strong> Medicinas antiinflamatorias para alivio rÃ¡pido</li>
-                <li><strong>Bioreguladores:</strong> Sustancias que estimulan la reparaciÃ³n natural de tu articulaciÃ³n</li>
-                <li><strong>Ãcido hialurÃ³nico:</strong> Sustancia que lubrica la articulaciÃ³n como si fuera "aceite para una puerta"</li>
-                <li><strong>PRP (Plasma Rico en Plaquetas):</strong> Terapia con cÃ©lulas de tu propia sangre que promueven curaciÃ³n</li>
+                <li><strong>Corticoides:</strong> Medicinas antiinflamatorias para alivio rápido</li>
+                <li><strong>Bioreguladores:</strong> Sustancias que estimulan la reparación natural de tu articulación</li>
+                <li><strong>Ácido hialurónico:</strong> Sustancia que lubrica la articulación como si fuera &quot;aceite para una puerta&quot;</li>
+                <li><strong>PRP (Plasma Rico en Plaquetas):</strong> Terapia con células de tu propia sangre que promueven curación</li>
               </ul>
               <p>
-                El procedimiento dura 5-10 minutos. Se realiza en el consultorio, es seguro y muchos pacientes sienten alivio el mismo dÃ­a. DespuÃ©s puedes volver a casa y continuar con ejercicios de fortalecimiento.
+                El procedimiento dura 5-10 minutos. Se realiza en el consultorio, es seguro y muchos pacientes sienten alivio el mismo día. Después puedes volver a casa y continuar con ejercicios de fortalecimiento.
               </p>
             </div>
 
@@ -170,7 +172,7 @@ return (
             {/* Treatment Types */}
             <h3 className="text-xl font-bold text-[#0F172A] mb-4">Tipos de infiltraciones disponibles</h3>
             <p className="text-[#475569] mb-6">
-              Ofrecemos diferentes tipos de infiltraciones segÃºn su condiciÃ³n y necesidades especÃ­ficas. Conoce mÃ¡s sobre cada tratamiento:
+              Ofrecemos diferentes tipos de infiltraciones según su condición y necesidades específicas. Conoce más sobre cada tratamiento:
             </p>
             <div className="grid gap-4 mb-10">
               <Link
@@ -182,7 +184,7 @@ return (
                     Infiltraciones con Corticoides
                   </h4>
                   <p className="text-sm text-[#64748B] mt-1">
-                    Antiinflamatorios potentes para alivio rÃ¡pido del dolor
+                    Antiinflamatorios potentes para alivio rápido del dolor
                   </p>
                 </div>
                 <ArrowRight className="w-5 h-5 text-[#1080A0] opacity-0 group-hover:opacity-100 transition-opacity" />
@@ -197,7 +199,7 @@ return (
                     Infiltraciones con Bioreguladores
                   </h4>
                   <p className="text-sm text-[#64748B] mt-1">
-                    EstimulaciÃ³n natural del proceso de reparaciÃ³n
+                    Estimulación natural del proceso de reparación
                   </p>
                 </div>
                 <ArrowRight className="w-5 h-5 text-[#1080A0] opacity-0 group-hover:opacity-100 transition-opacity" />
@@ -209,10 +211,10 @@ return (
               >
                 <div>
                   <h4 className="font-semibold text-[#0F172A] group-hover:text-[#1080A0] transition-colors">
-                    ViscosuplementaciÃ³n con Ãcido HialurÃ³nico
+                    Viscosuplementación con Ácido Hialurónico
                   </h4>
                   <p className="text-sm text-[#64748B] mt-1">
-                    LubricaciÃ³n articular para mejorar movilidad
+                    Lubricación articular para mejorar movilidad
                   </p>
                 </div>
                 <ArrowRight className="w-5 h-5 text-[#1080A0] opacity-0 group-hover:opacity-100 transition-opacity" />
@@ -234,13 +236,13 @@ return (
               </Link>
             </div>
 
-            <h3 className="text-xl font-bold text-[#0F172A] mb-4">Â¿CÃ³mo funciona el procedimiento?</h3>
+            <h3 className="text-xl font-bold text-[#0F172A] mb-4">¿Cómo funciona el procedimiento?</h3>
             <div className="text-[#475569] space-y-4 mb-10 leading-relaxed text-left">
               <p>
-                El procedimiento se realiza en consultorio de forma ambulatoria. Se limpia y desinfecta la piel en la zona a tratar, y luego se inyecta la sustancia terapÃ©utica directamente en el punto de dolor o dentro de la articulaciÃ³n con una aguja fina y precisa.
+                El procedimiento se realiza en consultorio de forma ambulatoria. Se limpia y desinfecta la piel en la zona a tratar, y luego se inyecta la sustancia terapéutica directamente en el punto de dolor o dentro de la articulación con una aguja fina y precisa.
               </p>
               <p>
-                El procedimiento es rÃ¡pido (suele durar solo algunos minutos) y utiliza anestÃ©sico local para minimizar molestias. La sustancia actÃºa como lubricante, antiinflamatorio o regenerador segÃºn el caso, reduciendo el dolor y mejorando la funciÃ³n articular.
+                El procedimiento es rápido (suele durar solo algunos minutos) y utiliza anestésico local para minimizar molestias. La sustancia actúa como lubricante, antiinflamatorio o regenerador según el caso, reduciendo el dolor y mejorando la función articular.
               </p>
             </div>
 
@@ -264,16 +266,17 @@ return (
               </Accordion>
             </div>
 
-            <h3 className="text-xl font-bold text-[#0F172A] mb-4">ConclusiÃ³n</h3>
+            <h3 className="text-xl font-bold text-[#0F172A] mb-4">Conclusión</h3>
             <p className="text-[#475569] leading-relaxed text-left">
-              La viscosuplementaciÃ³n para rodillas es una alternativa efectiva y segura para aliviar sÃ­ntomas de artrosis de rodilla en pacientes seleccionados. Agenda una valoraciÃ³n para determinar si este tratamiento es adecuado para ti.
+              La viscosuplementación para rodillas es una alternativa efectiva y segura para aliviar síntomas de artrosis de rodilla en pacientes seleccionados. Agenda una valoración para determinar si este tratamiento es adecuado para ti.
             </p>
+            <MedicalDisclaimer />
           </article>
 
           {/* Sidebar */}
           <aside className="space-y-6 lg:sticky lg:top-24 h-fit">
             <section className="rounded-[2rem] border-2 border-[#E2E8F0] bg-white/70 p-8 shadow-sm">
-              <h4 className="text-xl font-bold text-[#0F172A] mb-6">ContÃ¡ctanos</h4>
+              <h4 className="text-xl font-bold text-[#0F172A] mb-6">Contáctanos</h4>
               <div className="space-y-3 mb-8">
                 <a
                   href={getWhatsAppLink(1)}
@@ -287,7 +290,7 @@ return (
                   className="flex items-center justify-center gap-2 w-full rounded-2xl bg-[#E7F5F9] py-4 px-6 text-sm font-bold text-[#0F172A] hover:bg-[#D9EDF3] transition-colors"
                 >
                   <Phone className="h-5 w-5" />
-                  Llamar por telÃ©fono
+                  Llamar por teléfono
                 </a>
               </div>
 
@@ -295,7 +298,7 @@ return (
               <div className="rounded-2xl border-2 border-[#E2E8F0] bg-[#F8FAFC]/60 p-6 mb-6">
                 <p className="font-bold text-[#0F172A] mb-3 flex items-center gap-2">
                   <MapPin className="h-4 w-4 text-[#1080A0]" />
-                  UbicaciÃ³n
+                  Ubicación
                 </p>
                 <a
                   href="https://maps.app.goo.gl/ATcuaGZM9YdvY7kFA"
@@ -303,7 +306,7 @@ return (
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  Biencrecer Cra 81 #27-17 Consultorio 1, BelÃ©n La Palma, MedellÃ­n, Antioquia
+                  Biencrecer Cra 81 #27-17 Consultorio 1, Belén La Palma, Medellín, Antioquia
                 </a>
               </div>
 
@@ -317,7 +320,7 @@ return (
             </section>
           </aside>
         </div>
-      </main>
+      </div>
 
       {/* CTA Banner Section */}
       <CtaBanner />

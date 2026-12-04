@@ -1,6 +1,5 @@
 import React from 'react';
 import { Metadata } from 'next';
-import Script from 'next/script';
 import Image from 'next/image';
 import { MessageSquare, Phone, Mail, MapPin, Clock, CheckCircle2 } from 'lucide-react';
 import CtaBanner from "@/components/sections/cta-banner";
@@ -14,14 +13,17 @@ import {
 } from "@/components/ui/accordion";
 import MedicalDisclaimer from '@/components/ui/medical-disclaimer';
 import RelatedServices from '@/components/ui/related-services';
+import { JsonLd } from '@/components/seo/json-ld';
+import { buildPageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: "Anemias y Hematología Medellín | Dr. Obregón",
-  description: "Evaluación de anemias y trastornos de coagulación en Medellín. Diagnóstico hematológico preciso y tratamiento efectivo. Agenda por WhatsApp.",
-  alternates: {
-    canonical: "https://internistamedellin.com/servicios/consulta-medicina-interna/enfermedades-hematologicas",
-  },
-};
+export const metadata: Metadata = buildPageMetadata({
+  title: "Anemias y Hematología en Medellín | Dr. Willmer Obregón",
+  description:
+    "Estudio clínico de anemias, déficit de hierro o B12 y trastornos de coagulación para adultos en Medellín con interpretación de exámenes.",
+  path: "/servicios/consulta-medicina-interna/enfermedades-hematologicas",
+  image: "/Enfermedades-Hematologicas.jpg",
+  imageAlt: "Evaluación y tratamiento de anemias y hematología en Medellín",
+});
 
 const faqs = [
   {
@@ -97,9 +99,10 @@ const EnfermedadesHematologicasPage = () => {
   };
 return (
     <div className="bg-[#F8FAFC]">
-      <Script id="breadcrumb-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} strategy="afterInteractive" />
-      <Script id="procedure-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(procedureSchema) }} strategy="afterInteractive" />
-      <main className="container pt-16 pb-16 md:pt-24">
+      <JsonLd id="breadcrumb-schema" data={breadcrumbSchema} />
+      <JsonLd id="procedure-schema" data={procedureSchema} />
+      <JsonLd id="faq-schema" data={faqSchema} />
+      <div className="container pt-16 pb-16 md:pt-24">
         <header className="mb-12">
           <p className="text-sm font-semibold text-[#1080A0] uppercase tracking-wider mb-2">Medicina Interna</p>
           <h1 className="text-4xl md:text-5xl font-bold text-[#0F172A] leading-tight mb-6">
@@ -317,7 +320,7 @@ return (
             </section>
           </aside>
         </div>
-      </main>
+      </div>
 
       <CtaBanner />
     </div>

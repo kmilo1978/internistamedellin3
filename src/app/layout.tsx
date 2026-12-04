@@ -9,37 +9,20 @@ import StickySocialSidebar from "@/components/ui/sticky-social-sidebar";
 import MobileQuickActions from "@/components/ui/mobile-quick-actions";
 import { GTMProvider } from "@/components/providers/GTMProvider";
 import { RouteTracker } from "@/components/providers/RouteTracker";
+import { JsonLd } from "@/components/seo/json-ld";
+import { buildPageMetadata, SITE_URL } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://internistamedellin.com"),
-  title: "Médico Internista en Medellín | Dr. Willmer Obregón - Consulta Integral",
-  description: "El Dr. Willmer Obregón es médico internista en Medellín con 15+ años de experiencia. Diagnóstico y tratamiento de hipertensión, diabetes y enfermedades crónicas. Agenda por WhatsApp.",
-
+  metadataBase: new URL(SITE_URL),
+  ...buildPageMetadata({
+    title: "Médico Internista en Medellín | Dr. Willmer Obregón",
+    description:
+      "Consulta de medicina interna en Medellín con el Dr. Willmer Obregón. Control de hipertensión, diabetes, tiroides y enfermedades crónicas en citas de 60 min.",
+    path: "/",
+  }),
   robots: {
     index: true,
     follow: true,
-  },
-  openGraph: {
-    title: "Médico Internista en Medellín | Dr. Willmer Obregón - Consulta Integral",
-    description: "El Dr. Willmer Obregón es médico internista en Medellín con 15+ años de experiencia. Diagnóstico y tratamiento de hipertensión, diabetes y enfermedades crónicas. Agenda por WhatsApp.",
-    url: "https://internistamedellin.com",
-    siteName: "Dr. Willmer Obregón - Medicina Interna",
-    locale: "es_CO",
-    type: "website",
-    images: [
-      {
-        url: "/Dr.-Willmer-Obregon-consultorio.jpg",
-        width: 1200,
-        height: 630,
-        alt: "Dr. Willmer Obregón en su consultorio de medicina interna en Medellín",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Médico Internista en Medellín | Dr. Willmer Obregón - Consulta Integral",
-    description: "El Dr. Willmer Obregón es médico internista en Medellín con 15+ años de experiencia. Diagnóstico y tratamiento de hipertensión, diabetes y enfermedades crónicas. Agenda por WhatsApp.",
-    images: ["/Dr.-Willmer-Obregon-consultorio.jpg"],
   },
   icons: {
     icon: "/Wilmer_Obregon_Logo.png",
@@ -73,12 +56,9 @@ export default function RootLayout({
           <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
           <link rel="dns-prefetch" href="https://slelguoygbfzlpylpxfs.supabase.co" />
           <link rel="preconnect" href="https://maps.googleapis.com" />
-          <Script
+          <JsonLd
             id="physician-schema"
-            type="application/ld+json"
-            strategy="afterInteractive"
-          >
-            {JSON.stringify({
+            data={{
               "@context": "https://schema.org",
               "@type": ["Person", "Physician"],
               "@id": "https://internistamedellin.com/#physician",
@@ -91,7 +71,7 @@ export default function RootLayout({
                 "url": "https://i.postimg.cc/Gp24y1jg/dr-willmer-obregon-medicina-interna.png"
               },
               "telephone": "+573009895852",
-              "email": "contacto@internistamedellin.com",
+              "email": "tuinternistafavorito@gmail.com",
               "sameAs": [
                 "https://www.facebook.com/tu.internista.favorito/",
                 "https://www.instagram.com/tu_internista_favorito/",
@@ -138,6 +118,7 @@ export default function RootLayout({
               "award": ["Más de 15 años de experiencia en Medicina Interna"],
               "address": {
                 "@type": "PostalAddress",
+                "streetAddress": "Cra 81 #27-17 Consultorio 1, Biencrecer, Belén La Palma",
                 "addressLocality": "Medellín",
                 "addressRegion": "Antioquia",
                 "addressCountry": "CO"
@@ -166,8 +147,8 @@ export default function RootLayout({
                 "@type": "WebPage",
                 "@id": "https://internistamedellin.com/sobre-mi"
               }
-            })}
-          </Script>
+            }}
+          />
           <Script id="google-tag-manager" strategy="afterInteractive">
             {`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
@@ -175,12 +156,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
 })(window,document,'script','dataLayer','GTM-MTRKGD87');`}
           </Script>
-          <Script
+          <JsonLd
             id="medicalbusiness-schema"
-            type="application/ld+json"
-            strategy="afterInteractive"
-          >
-            {JSON.stringify({
+            data={{
               "@context": "https://schema.org",
               "@graph": [
                 {
@@ -196,7 +174,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
                     "url": "https://i.postimg.cc/4x3Fv4NQ/Logotipo-Dr-Wilmer-Obregon-selecc-1-jpg.jpg"
                   },
                   "telephone": "+573009895852",
-                  "email": "contacto@internistamedellin.com",
+                  "email": "tuinternistafavorito@gmail.com",
                   "priceRange": "$$",
                   "currenciesAccepted": "COP",
                   "paymentAccepted": ["Efectivo", "Transferencia", "Tarjeta de crédito"],
@@ -209,6 +187,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
                   "hasMap": "https://maps.app.goo.gl/ATcuaGZM9YdvY7kFA",
                   "address": {
                     "@type": "PostalAddress",
+                    "streetAddress": "Cra 81 #27-17 Consultorio 1, Biencrecer, Belén La Palma",
                     "addressLocality": "Medellín",
                     "addressRegion": "Antioquia",
                     "addressCountry": "CO"
@@ -326,7 +305,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
                   "url": "https://internistamedellin.com/sobre-mi",
                   "image": "https://i.postimg.cc/Gp24y1jg/dr-willmer-obregon-medicina-interna.png",
                   "telephone": "+573009895852",
-                  "email": "contacto@internistamedellin.com",
+                  "email": "tuinternistafavorito@gmail.com",
                   "sameAs": [
                     "https://www.facebook.com/tu.internista.favorito/",
                     "https://www.instagram.com/tu_internista_favorito/",
@@ -346,6 +325,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
                   ],
                   "address": {
                     "@type": "PostalAddress",
+                    "streetAddress": "Cra 81 #27-17 Consultorio 1, Biencrecer, Belén La Palma",
                     "addressLocality": "Medellín",
                     "addressRegion": "Antioquia",
                     "addressCountry": "CO"
@@ -382,14 +362,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
                   }
                 }
               ]
-            })}
-          </Script>
-          <Script
+            }}
+          />
+          <JsonLd
             id="organization-schema"
-            type="application/ld+json"
-            strategy="afterInteractive"
-          >
-            {JSON.stringify({
+            data={{
               "@context": "https://schema.org",
               "@type": "Organization",
               "name": "Dr. Willmer Obregón - Medicina Interna",
@@ -415,8 +392,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
                 "contactType": "Agendar cita",
                 "availableLanguage": "Spanish"
               }
-            })}
-          </Script>
+            }}
+          />
         </head>
         <body className="antialiased pb-20 xl:pb-0 text-slate-900" suppressHydrationWarning>
         <noscript>

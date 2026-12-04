@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Script from "next/script";
 import HeroSection from "@/components/sections/hero";
 import ServicesSection from "@/components/sections/services";
 import AboutMe from "@/components/sections/about-me";
@@ -7,14 +6,17 @@ import DoctoraliaCta from "@/components/sections/doctoralia-cta";
 import CtaBanner from "@/components/sections/cta-banner";
 import BenefitsSection from "@/components/sections/benefits";
 import FAQSection from "@/components/sections/faq";
+import { JsonLd } from "@/components/seo/json-ld";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Médico Internista en Medellín | Dr. Willmer Obregón - Consulta Integral",
-  description: "El Dr. Willmer Obregón es médico internista en Medellín con 15+ años de experiencia. Diagnóstico y tratamiento de hipertensión, diabetes y enfermedades crónicas. Agenda por WhatsApp.",
-  alternates: {
-    canonical: "https://internistamedellin.com/",
-  },
-};
+export const metadata: Metadata = buildPageMetadata({
+  title: "Médico Internista en Medellín | Dr. Willmer Obregón",
+  description:
+    "Consulta de medicina interna en Medellín con el Dr. Willmer Obregón. Control de hipertensión, diabetes, tiroides y enfermedades crónicas en citas de 60 min.",
+  path: "/",
+  image: "/dr-willmer-obregon-hero.jpg",
+  imageAlt: "Dr. Willmer Obregón, médico internista en Medellín en su consultorio",
+});
 
 export default function Home() {
   const websiteSchema = {
@@ -34,14 +36,6 @@ export default function Home() {
         "width": 512,
         "height": 512
       }
-    },
-    "potentialAction": {
-      "@type": "SearchAction",
-      "target": {
-        "@type": "EntryPoint",
-        "urlTemplate": "https://internistamedellin.com/?s={search_term_string}"
-      },
-      "query-input": "required name=search_term_string"
     },
     "inLanguage": "es-CO"
   };
@@ -114,24 +108,9 @@ export default function Home() {
 
   return (
     <>
-      <Script
-        id="website-schema"
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
-        strategy="afterInteractive"
-      />
-      <Script
-        id="faq-schema"
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
-        strategy="afterInteractive"
-      />
-      <Script
-        id="breadcrumb-schema"
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
-        strategy="afterInteractive"
-      />
+      <JsonLd id="website-schema" data={websiteSchema} />
+      <JsonLd id="faq-schema" data={faqSchema} />
+      <JsonLd id="breadcrumb-schema" data={breadcrumbSchema} />
       <HeroSection />
       <BenefitsSection />
       <ServicesSection />

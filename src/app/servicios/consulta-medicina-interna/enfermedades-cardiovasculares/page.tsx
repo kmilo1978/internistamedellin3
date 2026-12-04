@@ -1,6 +1,5 @@
 import React from 'react';
 import { Metadata } from 'next';
-import Script from 'next/script';
 import Image from 'next/image';
 import { MessageSquare, Phone, Mail, MapPin, Clock, CircleCheck as CheckCircle2 } from 'lucide-react';
 import CtaBanner from "@/components/sections/cta-banner";
@@ -14,14 +13,17 @@ import {
 } from "@/components/ui/accordion";
 import MedicalDisclaimer from '@/components/ui/medical-disclaimer';
 import RelatedServices from '@/components/ui/related-services';
+import { JsonLd } from '@/components/seo/json-ld';
+import { buildPageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: "Hipertensión y Enfermedades Cardiovasculares | Dr. Obregón",
-  description: "Control de hipertensión, insuficiencia cardíaca y prevención cardiovascular en Medellín con el Dr. Willmer Obregón. Reduce tu riesgo con tratamiento personalizado. Agenda por WhatsApp.",
-  alternates: {
-    canonical: "https://internistamedellin.com/servicios/consulta-medicina-interna/enfermedades-cardiovasculares",
-  },
-};
+export const metadata: Metadata = buildPageMetadata({
+  title: "Hipertensión y Riesgo Cardiovascular | Dr. Willmer Obregón",
+  description:
+    "Control médico de hipertensión arterial, colesterol alto, arritmias e insuficiencia cardíaca en Medellín con evaluación cardiovascular y plan de seguimiento.",
+  path: "/servicios/consulta-medicina-interna/enfermedades-cardiovasculares",
+  image: "/enfermedades-cardiovasculares copy.jpg",
+  imageAlt: "Tratamiento de hipertensión y enfermedades cardiovasculares en Medellín",
+});
 
 const faqs = [
   {
@@ -105,9 +107,10 @@ const EnfermedadesCardiovascularesPage = () => {
   };
 return (
     <div className="bg-[#F8FAFC]">
-      <Script id="breadcrumb-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} strategy="afterInteractive" />
-      <Script id="procedure-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(procedureSchema) }} strategy="afterInteractive" />
-      <main className="container pt-16 pb-16 md:pt-24">
+      <JsonLd id="breadcrumb-schema" data={breadcrumbSchema} />
+      <JsonLd id="procedure-schema" data={procedureSchema} />
+      <JsonLd id="faq-schema" data={faqSchema} />
+      <div className="container pt-16 pb-16 md:pt-24">
         <header className="mb-12">
           <p className="text-sm font-semibold text-[#1080A0] uppercase tracking-wider mb-2">Medicina Interna</p>
           <h1 className="text-4xl md:text-5xl font-bold text-[#0F172A] leading-tight mb-6">
@@ -403,7 +406,7 @@ return (
             </section>
           </aside>
         </div>
-      </main>
+      </div>
 
       <CtaBanner />
     </div>

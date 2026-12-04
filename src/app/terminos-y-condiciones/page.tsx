@@ -1,16 +1,13 @@
 import type { Metadata } from "next";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Términos y Condiciones de Uso | Dr. Willmer Obregón",
-  description: "Términos y condiciones de uso del sitio web del Dr. Willmer Obregón, especialista en medicina interna en Medellín, Colombia.",
-  robots: {
-    index: false,
-    follow: false,
-  },
-  alternates: {
-    canonical: "https://internistamedellin.com/terminos-y-condiciones",
-  },
-};
+  description:
+    "Condiciones legales de uso, alcance informativo y responsabilidades del sitio web médico del Dr. Willmer Obregón en Medellín, Colombia.",
+  path: "/terminos-y-condiciones",
+  noIndex: true,
+});
 
 export default function TerminosYCondicionesPage() {
   return (

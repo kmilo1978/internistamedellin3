@@ -1,6 +1,5 @@
 import React from 'react';
 import { Metadata } from 'next';
-import Script from 'next/script';
 import Image from 'next/image';
 import { MessageSquare, Phone, MapPin, Clock } from 'lucide-react';
 import CtaBanner from "@/components/sections/cta-banner";
@@ -14,14 +13,17 @@ import {
 } from "@/components/ui/accordion";
 import MedicalDisclaimer from '@/components/ui/medical-disclaimer';
 import RelatedServices from '@/components/ui/related-services';
+import { JsonLd } from '@/components/seo/json-ld';
+import { buildPageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: "Holter 24 Horas en Medellín | Dr. Willmer Obregón",
-  description: "Holter 24 horas en Medellín para detección de arritmias y taquicardias. Monitoreo continuo del ritmo cardíaco con el Dr. Willmer Obregón. Agenda tu estudio por WhatsApp.",
-  alternates: {
-    canonical: "https://internistamedellin.com/cardiologia/holter-24-horas",
-  },
-};
+export const metadata: Metadata = buildPageMetadata({
+  title: "Holter de Ritmo 24 Horas Medellín | Dr. Willmer Obregón",
+  description:
+    "Monitoreo ambulatorio continuo del ritmo cardíaco durante 24 horas en Medellín para estudiar palpitaciones, mareos, síncopes y arritmias intermitentes.",
+  path: "/cardiologia/holter-24-horas",
+  image: "/Dispositivo Holter de 24 horas.jpg",
+  imageAlt: "Monitor Holter de ritmo 24 horas en Medellín",
+});
 
 const faqs = [
   {
@@ -97,9 +99,10 @@ const Holter24HorasPage = () => {
   };
 return (
     <div className="bg-[#F8FAFC]">
-      <Script id="breadcrumb-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} strategy="afterInteractive" />
-      <Script id="procedure-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(procedureSchema) }} strategy="afterInteractive" />
-      <main className="container pt-16 pb-16 md:pt-24">
+      <JsonLd id="breadcrumb-schema" data={breadcrumbSchema} />
+      <JsonLd id="procedure-schema" data={procedureSchema} />
+      <JsonLd id="faq-schema" data={faqSchema} />
+      <div className="container pt-16 pb-16 md:pt-24">
         {/* Header */}
         <header className="mb-12">
           <p className="text-sm font-semibold text-[#1080A0] uppercase tracking-wider mb-2">Cardiología</p>
@@ -227,7 +230,7 @@ return (
             </section>
           </aside>
         </div>
-      </main>
+      </div>
 
       {/* CTA Banner Section */}
       <CtaBanner />

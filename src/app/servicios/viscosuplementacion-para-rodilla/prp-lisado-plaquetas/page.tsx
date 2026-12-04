@@ -1,6 +1,5 @@
 import React from 'react';
 import { Metadata } from 'next';
-import Script from 'next/script';
 import Image from 'next/image';
 import { MessageSquare, Phone, MapPin, Clock, CircleCheck as CheckCircle2 } from 'lucide-react';
 import CtaBanner from "@/components/sections/cta-banner";
@@ -15,14 +14,17 @@ import {
 } from "@/components/ui/accordion";
 import MedicalDisclaimer from '@/components/ui/medical-disclaimer';
 import RelatedServices from '@/components/ui/related-services';
+import { JsonLd } from '@/components/seo/json-ld';
+import { buildPageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "PRP y Lisado Plaquetas Rodilla Medellín | Dr. Obregón",
-  description: "Plasma rico en plaquetas (PRP) y lisado plaquetario para regeneración articular de rodilla en Medellín. Tratamiento biológico avanzado con el Dr. Willmer Obregón. Agenda por WhatsApp.",
-  alternates: {
-    canonical: "https://internistamedellin.com/servicios/viscosuplementacion-para-rodilla/prp-lisado-plaquetas",
-  },
-};
+  description:
+    "Terapia biológica con plasma rico en plaquetas y lisado plaquetario en Medellín para desgaste articular y lesiones tendinosas de rodilla sin cirugía.",
+  path: "/servicios/viscosuplementacion-para-rodilla/prp-lisado-plaquetas",
+  image: "/PRP-y-Lisado-de-Plaquetas.jpg",
+  imageAlt: "PRP y lisado de plaquetas para rodilla en Medellín",
+});
 
 const faqs = [
   {
@@ -104,9 +106,10 @@ const PRPLisadoPlaquetasPage = () => {
 
   return (
     <div className="bg-[#F8FAFC]">
-      <Script id="breadcrumb-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} strategy="afterInteractive" />
-      <Script id="procedure-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(procedureSchema) }} strategy="afterInteractive" />
-      <main className="container pt-16 pb-16 md:pt-24">
+      <JsonLd id="breadcrumb-schema" data={breadcrumbSchema} />
+      <JsonLd id="procedure-schema" data={procedureSchema} />
+      <JsonLd id="faq-schema" data={faqSchema} />
+      <div className="container pt-16 pb-16 md:pt-24">
         {/* Header */}
         <header className="mb-12">
           <p className="text-sm font-semibold text-[#1080A0] uppercase tracking-wider mb-2">Viscosuplementación para Rodilla</p>
@@ -274,7 +277,7 @@ const PRPLisadoPlaquetasPage = () => {
             </section>
           </aside>
         </div>
-      </main>
+      </div>
 
       {/* CTA Banner Section */}
       <CtaBanner />

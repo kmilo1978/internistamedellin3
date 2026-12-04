@@ -32,9 +32,6 @@ const nextConfig: NextConfig = {
     imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
     minimumCacheTTL: 31536000,
   },
-  eslint: {
-    ignoreDuringBuilds: true,
-  },
   compress: true,
   poweredByHeader: false,
   reactStrictMode: true,

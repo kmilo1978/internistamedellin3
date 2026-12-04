@@ -1,32 +1,33 @@
 import type { Metadata } from "next";
 import Script from "next/script";
 import { Star, ExternalLink } from "lucide-react";
+import { JsonLd } from "@/components/seo/json-ld";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Testimonios | Dr. Willmer Obregón Medellín",
-  description: "Lee las opiniones y testimonios reales de pacientes del Dr. Willmer Obregón, médico internista en Medellín. Conoce la experiencia de quienes confían en su atención.",
-  alternates: {
-    canonical: "https://internistamedellin.com/sobre-mi/testimonios",
-  },
-  openGraph: {
-    title: "Testimonios de Pacientes | Dr. Willmer Obregón",
-    description: "Opiniones reales de pacientes del Dr. Willmer Obregón, médico internista en Medellín.",
-    url: "https://internistamedellin.com/sobre-mi/testimonios",
-    images: [
-      {
-        url: "/dr-willmer-obregon-medico-internista-en-medellin.jpg",
-        width: 1200,
-        height: 630,
-        alt: "Dr. Willmer Obregón, médico internista en Medellín - testimonios de pacientes",
-      },
-    ],
-  },
+export const metadata: Metadata = buildPageMetadata({
+  title: "Opiniones de Pacientes | Dr. Willmer Obregón Medellín",
+  description:
+    "Lee testimonios verificados de pacientes atendidos por el Dr. Willmer Obregón en Medellín y conoce su experiencia en consultas presenciales y virtuales.",
+  path: "/sobre-mi/testimonios",
+  image: "/dr-willmer-obregon-medico-internista-en-medellin.jpg",
+  imageAlt: "Dr. Willmer Obregón, médico internista en Medellín - testimonios de pacientes",
+});
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://internistamedellin.com" },
+    { "@type": "ListItem", "position": 2, "name": "Sobre el Dr. Obregón", "item": "https://internistamedellin.com/sobre-mi" },
+    { "@type": "ListItem", "position": 3, "name": "Testimonios", "item": "https://internistamedellin.com/sobre-mi/testimonios" }
+  ]
 };
 
 export default function TestimoniosPage() {
   return (
     <div className="bg-[#F8FAFC]">
-      <main className="container pt-16 pb-16 md:pt-24">
+      <JsonLd id="breadcrumb-schema" data={breadcrumbSchema} />
+      <div className="container pt-16 pb-16 md:pt-24">
         {/* Header */}
         <header className="mb-12">
           <p className="text-sm font-semibold text-[#1080A0] uppercase tracking-wider mb-2">Sobre el Dr. Obregón</p>
@@ -170,7 +171,7 @@ export default function TestimoniosPage() {
             </div>
           </div>
         </section>
-      </main>
+      </div>
 
       {/* Fouita Instagram Widget Script */}
       <Script

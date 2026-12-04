@@ -1,29 +1,18 @@
 import { Metadata } from 'next';
-import Script from 'next/script';
 import Image from 'next/image';
 import { CircleCheck, Award, Building2, Stethoscope, ClipboardCheck, ShieldCheck, HeartPulse, Star, MapPin } from 'lucide-react';
 import CtaBanner from "@/components/sections/cta-banner";
+import { JsonLd } from "@/components/seo/json-ld";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Dr. Willmer Obregón | Internista en Medellín con 15+ Años de Experiencia",
-  description: "Conoce la trayectoria del Dr. Willmer Obregón, especialista en medicina interna en Medellín. Enfoque preventivo en salud cardiovascular y metabólica. Agenda tu consulta por WhatsApp.",
-  alternates: {
-    canonical: "https://internistamedellin.com/sobre-mi",
-  },
-  openGraph: {
-    title: "Dr. Willmer Obregón | Internista en Medellín con 15+ Años de Experiencia",
-    description: "Conoce la trayectoria del Dr. Willmer Obregón, especialista en medicina interna en Medellín. Enfoque preventivo en salud cardiovascular y metabólica.",
-    url: "https://internistamedellin.com/sobre-mi",
-    images: [
-      {
-        url: "/dr-willmer-obregon-medico-internista-en-medellin.jpg",
-        width: 1200,
-        height: 630,
-        alt: "Dr. Willmer Obregón, especialista en medicina interna en Medellín",
-      },
-    ],
-  },
-};
+export const metadata: Metadata = buildPageMetadata({
+  title: "Dr. Willmer Obregón | Médico Internista en Medellín",
+  description:
+    "Conoce la formación, membresías ACMI y CMC y más de 15 años de experiencia del Dr. Willmer Obregón, médico internista enfocado en prevención cardiovascular.",
+  path: "/sobre-mi",
+  image: "/dr-willmer-obregon-medico-internista-en-medellin.jpg",
+  imageAlt: "Dr. Willmer Obregón, especialista en medicina interna en Medellín",
+});
 
 const breadcrumbSchema = {
   "@context": "https://schema.org",
@@ -111,8 +100,8 @@ const SobreMiPage = () => {
 
   return (
     <div className="bg-[#F8FAFC]">
-      <Script id="breadcrumb-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} strategy="afterInteractive" />
-      <main>
+      <JsonLd id="breadcrumb-schema" data={breadcrumbSchema} />
+      <div>
         {/* Gallery Section */}
         <section className="bg-white py-12 md:py-16">
           <div className="container mx-auto max-w-6xl px-4">
@@ -332,7 +321,7 @@ const SobreMiPage = () => {
 
         {/* CTA Banner Section */}
         <CtaBanner />
-      </main>
+      </div>
     </div>
   );
 };

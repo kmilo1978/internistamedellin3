@@ -1,16 +1,13 @@
 import type { Metadata } from "next";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Política de Tratamiento de Datos Personales | Dr. Willmer Obregón",
-  description: "Política de tratamiento de datos personales del consultorio del Dr. Willmer Obregón en Medellín. Cumplimiento de la Ley 1581 de 2012.",
-  robots: {
-    index: false,
-    follow: false,
-  },
-  alternates: {
-    canonical: "https://internistamedellin.com/politica-de-datos",
-  },
-};
+export const metadata: Metadata = buildPageMetadata({
+  title: "Política de Tratamiento de Datos | Dr. Willmer Obregón",
+  description:
+    "Consulta cómo el consultorio del Dr. Willmer Obregón en Medellín protege, almacena y trata los datos personales conforme a la Ley 1581 de 2012.",
+  path: "/politica-de-datos",
+  noIndex: true,
+});
 
 export default function PoliticaDeDatosPage() {
   return (
