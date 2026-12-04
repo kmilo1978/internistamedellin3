@@ -15,6 +15,16 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
+        source: '/servicios',
+        destination: '/servicios/consulta-medicina-interna',
+        permanent: true,
+      },
+      {
+        source: '/cardiologia',
+        destination: '/#servicios',
+        permanent: true,
+      },
+      {
         source: '/holter-24-horas',
         destination: '/cardiologia/holter-24-horas',
         permanent: true,

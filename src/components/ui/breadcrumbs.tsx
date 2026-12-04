@@ -30,6 +30,8 @@ const routeLabels: Record<string, string> = {
   'terminos-y-condiciones': 'Términos y Condiciones',
 };
 
+const NON_LINKABLE_PATHS = new Set(['/servicios', '/cardiologia']);
+
 const Breadcrumbs = () => {
   const pathname = usePathname();
 
@@ -41,8 +43,9 @@ const Breadcrumbs = () => {
     const path = '/' + segments.slice(0, index + 1).join('/');
     const label = routeLabels[segment] || segment.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
     const isLast = index === segments.length - 1;
+    const isLinkable = !isLast && !NON_LINKABLE_PATHS.has(path);
 
-    return { path, label, isLast };
+    return { path, label, isLast, isLinkable };
   });
 
   return (
@@ -67,7 +70,7 @@ const Breadcrumbs = () => {
               <span className="text-[#0F172A] font-medium" itemProp="name" aria-current="page">
                 {crumb.label}
               </span>
-            ) : (
+            ) : crumb.isLinkable ? (
               <Link
                 href={crumb.path}
                 className="text-[#64748B] hover:text-[#1080A0] transition-colors"
@@ -75,6 +78,10 @@ const Breadcrumbs = () => {
               >
                 <span itemProp="name">{crumb.label}</span>
               </Link>
+            ) : (
+              <span className="text-[#64748B]" itemProp="name">
+                {crumb.label}
+              </span>
             )}
             <meta itemProp="position" content={String(index + 2)} />
           </li>
