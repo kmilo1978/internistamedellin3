@@ -4,6 +4,17 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
+        source: '/:path*',
+        has: [
+          {
+            type: 'host',
+            value: 'www.internistamedellin.com',
+          },
+        ],
+        destination: 'https://internistamedellin.com/:path*',
+        permanent: true,
+      },
+      {
         source: '/holter-24-horas',
         destination: '/cardiologia/holter-24-horas',
         permanent: true,
