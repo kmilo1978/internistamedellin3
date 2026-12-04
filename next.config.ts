@@ -1,44 +1,40 @@
 import type { NextConfig } from "next";
 
+const CANONICAL_ORIGIN = 'https://internistamedellin.com';
+const WWW_HOST = 'www.internistamedellin.com';
+
+const legacyRedirects = [
+  { source: '/servicios', destination: '/servicios/consulta-medicina-interna' },
+  { source: '/cardiologia', destination: '/#servicios' },
+  { source: '/holter-24-horas', destination: '/cardiologia/holter-24-horas' },
+  { source: '/mapa-24-horas', destination: '/cardiologia/mapa-24-horas' },
+  { source: '/infiltraciones-rodilla', destination: '/servicios/viscosuplementacion-para-rodilla' },
+  { source: '/Dr.-Willmer-Obreg', destination: '/sobre-mi' },
+];
+
 const nextConfig: NextConfig = {
   async redirects() {
     return [
+      // Legacy paths on www -> 1-hop directly to canonical non-www destination
+      ...legacyRedirects.map(({ source, destination }) => ({
+        source,
+        has: [{ type: 'host' as const, value: WWW_HOST }],
+        destination: `${CANONICAL_ORIGIN}${destination}`,
+        permanent: true,
+      })),
+      // All other www URLs -> canonical non-www
       {
         source: '/:path*',
-        has: [
-          {
-            type: 'host',
-            value: 'www.internistamedellin.com',
-          },
-        ],
-        destination: 'https://internistamedellin.com/:path*',
+        has: [{ type: 'host' as const, value: WWW_HOST }],
+        destination: `${CANONICAL_ORIGIN}/:path*`,
         permanent: true,
       },
-      {
-        source: '/servicios',
-        destination: '/servicios/consulta-medicina-interna',
+      // Legacy paths on canonical host and local dev
+      ...legacyRedirects.map(({ source, destination }) => ({
+        source,
+        destination,
         permanent: true,
-      },
-      {
-        source: '/cardiologia',
-        destination: '/#servicios',
-        permanent: true,
-      },
-      {
-        source: '/holter-24-horas',
-        destination: '/cardiologia/holter-24-horas',
-        permanent: true,
-      },
-      {
-        source: '/mapa-24-horas',
-        destination: '/cardiologia/mapa-24-horas',
-        permanent: true,
-      },
-      {
-        source: '/infiltraciones-rodilla',
-        destination: '/servicios/viscosuplementacion-para-rodilla',
-        permanent: true,
-      },
+      })),
     ];
   },
   images: {
@@ -56,6 +52,9 @@ const nextConfig: NextConfig = {
   compress: true,
   poweredByHeader: false,
   reactStrictMode: true,
+  experimental: {
+    turbopackPluginRuntimeStrategy: 'workerThreads',
+  },
 };
 
 export default nextConfig;

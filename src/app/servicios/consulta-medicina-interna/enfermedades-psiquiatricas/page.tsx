@@ -76,7 +76,8 @@ const EnfermedadesPsiquiatricasPage = () => {
     "@type": "BreadcrumbList",
     "itemListElement": [
       { "@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://internistamedellin.com" },
-      { "@type": "ListItem", "position": 2, "name": "Enfermedades Psiquiátricas", "item": "https://internistamedellin.com/servicios/consulta-medicina-interna/enfermedades-psiquiatricas" }
+      { "@type": "ListItem", "position": 2, "name": "Consulta de Medicina Interna", "item": "https://internistamedellin.com/servicios/consulta-medicina-interna" },
+      { "@type": "ListItem", "position": 3, "name": "Ansiedad, Depresión e Insomnio", "item": "https://internistamedellin.com/servicios/consulta-medicina-interna/enfermedades-psiquiatricas" }
     ]
   };
 
@@ -155,42 +156,45 @@ const EnfermedadesPsiquiatricasPage = () => {
               </ul>
             </div>
 
-            <h3 className="text-xl font-bold text-[#0F172A] mb-4">Resumen del grupo de enfermedades psiquiátricas y del sueño</h3>
+            <h3 className="text-xl font-bold text-[#0F172A] mb-4">¿Por qué consultar con un médico internista por ansiedad, depresión o insomnio?</h3>
             <div className="text-[#475569] space-y-4 mb-10 leading-relaxed">
               <p>
-                Este grupo impacta fuertemente la calidad de vida y el riesgo cardiometabólico. Incluye insomnio, apnea del sueño, ansiedad, depresión y trastornos de la alimentación. En consulta se prioriza el tamizaje estructurado, descartar causas orgánicas, evaluar comorbilidades (apnea, hipotiroidismo, anemia, uso de sustancias/medicamentos) y ofrecer un plan escalonado con seguimiento cercano.
+                Muchas alteraciones médicas generan o agravan síntomas emocionales y del sueño. Problemas de tiroides (como el hipotiroidismo), anemia, déficit de vitamina B12 o ferritina, desbalances metabólicos, apnea obstructiva del sueño y efectos secundarios de medicamentos pueden manifestarse con fatiga persistente, palpitaciones, nerviosismo, ánimo bajo o dificultad para dormir.
+              </p>
+              <p>
+                En medicina interna evaluamos tu cuadro completo —físico y emocional— para no pasar por alto causas orgánicas tratables, coordinar el manejo con psicología o psiquiatría cuando hace falta y cuidar tu salud cardiometabólica al mismo tiempo.
               </p>
             </div>
 
-            <h3 className="text-xl font-bold text-[#0F172A] mb-4">Abordaje en consulta: cómo se estructura la valoración</h3>
+            <h3 className="text-xl font-bold text-[#0F172A] mb-4">¿Cuándo conviene agendar una valoración?</h3>
             <div className="rounded-2xl bg-gradient-to-br from-[#E1F1F6] to-[#F8FAFC] p-6 mb-10 border border-[#E2E8F0]">
               <ul className="space-y-4">
                 <li className="flex items-start gap-3">
                   <CheckCircle2 className="w-5 h-5 text-[#1080A0] flex-shrink-0 mt-0.5" />
                   <div>
-                    <p className="font-semibold text-[#0F172A]">Historia clínica detallada</p>
-                    <p className="text-sm text-[#475569] mt-1">Inicio y duración de síntomas, factores precipitantes, funcionalidad laboral/social, consumo de cafeína/alcohol, medicamentos actuales y comorbilidades médicas</p>
+                    <p className="font-semibold text-[#0F172A]">Insomnio o descanso no reparador</p>
+                    <p className="text-sm text-[#475569] mt-1">Dificultad frecuente para conciliar el sueño, despertares nocturnos o somnolencia excesiva durante el día</p>
                   </div>
                 </li>
                 <li className="flex items-start gap-3">
                   <CheckCircle2 className="w-5 h-5 text-[#1080A0] flex-shrink-0 mt-0.5" />
                   <div>
-                    <p className="font-semibold text-[#0F172A]">Tamizajes recomendables</p>
-                    <p className="text-sm text-[#475569] mt-1">PHQ-9 (depresión), GAD-7 (ansiedad), ISI (insomnio), STOP-BANG o similares (apnea) para cuantificar severidad</p>
+                    <p className="font-semibold text-[#0F172A]">Sospecha de apnea del sueño</p>
+                    <p className="text-sm text-[#475569] mt-1">Ronquidos intensos, pausas respiratorias al dormir, despertar con sensación de ahogo o dolor de cabeza matutino</p>
                   </div>
                 </li>
                 <li className="flex items-start gap-3">
                   <CheckCircle2 className="w-5 h-5 text-[#1080A0] flex-shrink-0 mt-0.5" />
                   <div>
-                    <p className="font-semibold text-[#0F172A]">Evaluación de riesgo</p>
-                    <p className="text-sm text-[#475569] mt-1">Detección de ideación suicida, abuso de sustancias, somnolencia diurna y evaluación de riesgo ocupacional</p>
+                    <p className="font-semibold text-[#0F172A]">Ansiedad o decaimiento persistente</p>
+                    <p className="text-sm text-[#475569] mt-1">Preocupación constante, opresión en el pecho, pérdida de interés o cansancio que interfiere con tu trabajo y vida diaria</p>
                   </div>
                 </li>
                 <li className="flex items-start gap-3">
                   <CheckCircle2 className="w-5 h-5 text-[#1080A0] flex-shrink-0 mt-0.5" />
                   <div>
-                    <p className="font-semibold text-[#0F172A]">Plan escalonado</p>
-                    <p className="text-sm text-[#475569] mt-1">Intervenciones conductuales primero cuando aplica, y farmacoterapia/derivación según severidad y presentación clínica</p>
+                    <p className="font-semibold text-[#0F172A]">Señales de atención inmediata</p>
+                    <p className="text-sm text-[#475569] mt-1">Si existen pensamientos de autolesión o riesgo agudo, acude de inmediato a un servicio de urgencias o línea de crisis</p>
                   </div>
                 </li>
               </ul>
@@ -308,9 +312,9 @@ const EnfermedadesPsiquiatricasPage = () => {
               </ul>
             </div>
 
-            <h3 className="text-xl font-bold text-[#0F172A] mb-4">Atención integral con enfoque médico-psiquiátrico</h3>
+            <h3 className="text-xl font-bold text-[#0F172A] mb-4">Enfoque médico-integral para tu bienestar</h3>
             <p className="text-[#475569] leading-relaxed mb-12">
-              Si presentas insomnio, apnea del sueño, ansiedad, depresión o trastornos de la alimentación, el Dr. Willmer Obregón te ofrece evaluación estructurada que descarta causas médicas, cuantifica severidad mediante tamizajes validados, evalúa riesgos y propone un plan escalonado personalizado. Este enfoque integral considera tanto aspectos médicos como psicológicos para lograr tu bienestar y mejorar tu calidad de vida.
+              El objetivo de la consulta es darte un diagnóstico claro que integre tu salud física y emocional: descartar causas médicas tratables, medir la severidad de tus síntomas y acompañarte con un plan realista y seguimiento cercano.
             </p>
 
             <h3 className="text-xl font-bold text-[#0F172A] mb-6">Preguntas frecuentes</h3>
