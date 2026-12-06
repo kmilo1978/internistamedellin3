@@ -21,7 +21,7 @@ export const metadata: Metadata = buildPageMetadata({
   description:
     "Toma e interpretación inmediata de electrocardiograma de 12 derivaciones en Medellín para detectar arritmias, bloqueos o alteraciones coronarias.",
   path: "/cardiologia/electrocardiograma",
-  image: "/electrocardiogra home.jpg",
+  image: "/servicio-electrocardiograma-medellin.jpg",
   imageAlt: "Electrocardiograma en Medellín con el Dr. Willmer Obregón",
 });
 

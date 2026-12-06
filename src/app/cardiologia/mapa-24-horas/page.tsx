@@ -21,7 +21,7 @@ export const metadata: Metadata = buildPageMetadata({
   description:
     "Monitoreo ambulatorio de presión arterial 24 horas en Medellín para confirmar hipertensión, detectar hipertensión nocturna o evaluar eficacia del tratamiento.",
   path: "/cardiologia/mapa-24-horas",
-  image: "/Dispositivo medico MAPA.jpg",
+  image: "/servicio-mapa-medellin.jpg",
   imageAlt: "Dispositivo médico MAPA 24 horas en Medellín",
 });
 

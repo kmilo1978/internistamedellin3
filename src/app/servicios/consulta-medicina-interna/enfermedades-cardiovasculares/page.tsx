@@ -21,7 +21,7 @@ export const metadata: Metadata = buildPageMetadata({
   description:
     "Control médico de hipertensión arterial, colesterol alto, arritmias e insuficiencia cardíaca en Medellín con evaluación cardiovascular y plan de seguimiento.",
   path: "/servicios/consulta-medicina-interna/enfermedades-cardiovasculares",
-  image: "/enfermedades-cardiovasculares copy.jpg",
+  image: "/enfermedades-cardiovasculares.jpg",
   imageAlt: "Tratamiento de hipertensión y enfermedades cardiovasculares en Medellín",
 });
 

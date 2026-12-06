@@ -21,7 +21,7 @@ export const metadata: Metadata = buildPageMetadata({
   description:
     "Monitoreo ambulatorio continuo del ritmo cardíaco durante 24 horas en Medellín para estudiar palpitaciones, mareos, síncopes y arritmias intermitentes.",
   path: "/cardiologia/holter-24-horas",
-  image: "/Dispositivo Holter de 24 horas.jpg",
+  image: "/servicio-holter-medellin.jpg",
   imageAlt: "Monitor Holter de ritmo 24 horas en Medellín",
 });
 

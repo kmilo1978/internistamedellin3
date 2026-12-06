@@ -50,40 +50,36 @@ const Breadcrumbs = () => {
 
   return (
     <nav aria-label="Breadcrumb" className="container mx-auto px-4 sm:px-6 pt-6 -mb-2">
-      <ol className="flex flex-wrap items-center gap-1 text-xs text-ellipsis overflow-hidden" itemScope itemType="https://schema.org/BreadcrumbList">
-        <li className="flex items-center" itemProp="itemListElement" itemScope itemType="https://schema.org/ListItem">
+      <ol className="flex flex-wrap items-center gap-1 text-xs text-ellipsis overflow-hidden">
+        <li className="flex items-center">
           <Link
             href="/"
             className="flex items-center gap-1 text-[#64748B] hover:text-[#1080A0] transition-colors"
-            itemProp="item"
           >
             <Home className="w-3.5 h-3.5" />
-            <span itemProp="name">Inicio</span>
+            <span>Inicio</span>
           </Link>
-          <meta itemProp="position" content="1" />
         </li>
 
-        {crumbs.map((crumb, index) => (
-          <li key={crumb.path} className="flex items-center" itemProp="itemListElement" itemScope itemType="https://schema.org/ListItem">
+        {crumbs.map((crumb) => (
+          <li key={crumb.path} className="flex items-center">
             <ChevronRight className="w-3.5 h-3.5 text-[#CBD5E1] mx-1" aria-hidden="true" />
             {crumb.isLast ? (
-              <span className="text-[#0F172A] font-medium" itemProp="name" aria-current="page">
+              <span className="text-[#0F172A] font-medium" aria-current="page">
                 {crumb.label}
               </span>
             ) : crumb.isLinkable ? (
               <Link
                 href={crumb.path}
                 className="text-[#64748B] hover:text-[#1080A0] transition-colors"
-                itemProp="item"
               >
-                <span itemProp="name">{crumb.label}</span>
+                <span>{crumb.label}</span>
               </Link>
             ) : (
-              <span className="text-[#64748B]" itemProp="name">
+              <span className="text-[#64748B]">
                 {crumb.label}
               </span>
             )}
-            <meta itemProp="position" content={String(index + 2)} />
           </li>
         ))}
       </ol>

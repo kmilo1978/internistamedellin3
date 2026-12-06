@@ -20,7 +20,7 @@ export const metadata: Metadata = buildPageMetadata({
   description:
     "Valoración clínica de 60 minutos en Medellín con electrocardiograma, bioimpedancia y control sin costo incluido. Atención integral para adultos.",
   path: "/servicios/consulta-medicina-interna",
-  image: "/Medico internista en consulta medica.jpg",
+  image: "/consulta-de-medicina-interna.jpg",
   imageAlt: "Consulta de medicina interna en Medellín con el Dr. Willmer Obregón",
 });
 

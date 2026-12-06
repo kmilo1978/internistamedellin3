@@ -21,7 +21,7 @@ export const metadata: Metadata = buildPageMetadata({
   description:
     "Diagnóstico diferencial de disnea, tos persistente, asma y EPOC en Medellín mediante evaluación clínica, espirometría y terapia inhalada ajustada.",
   path: "/servicios/consulta-medicina-interna/enfermedades-pulmonares",
-  image: "/enfermedades-pulmonares copy.jpg",
+  image: "/enfermedades-pulmonares.jpg",
   imageAlt: "Tratamiento de asma, EPOC y enfermedades pulmonares en Medellín",
 });
 

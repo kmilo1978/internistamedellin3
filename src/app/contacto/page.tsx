@@ -11,7 +11,7 @@ export const metadata: Metadata = buildPageMetadata({
   description:
     "Programa tu cita presencial en Belén La Palma, Medellín, o consulta virtual con el Dr. Willmer Obregón. Horarios, ubicación en Biencrecer y WhatsApp directo.",
   path: "/contacto",
-  image: "/Instalaciones del Centro Medico Biencrecer.jpg",
+  image: "/Instalaciones-Biencrecer.jpg",
   imageAlt: "Instalaciones del Centro Médico Biencrecer en Belén La Palma, Medellín",
 });
 
@@ -59,9 +59,19 @@ const ContactPage = () => {
     }
   };
 
+  const breadcrumbSchema = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://internistamedellin.com" },
+      { "@type": "ListItem", "position": 2, "name": "Contacto", "item": "https://internistamedellin.com/contacto" }
+    ]
+  };
+
   return (
     <div className="bg-[#F8FAFC]">
       <JsonLd id="medical-schema" data={schemaData} />
+      <JsonLd id="breadcrumb-schema" data={breadcrumbSchema} />
       <div className="container pt-16 pb-16 md:pt-24">
         {/* Header */}
         <header className="mb-12">

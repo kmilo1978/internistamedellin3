@@ -20,7 +20,7 @@ export const metadata: Metadata = buildPageMetadata({
   description:
     "Alivio del dolor de rodilla y artrosis en Medellín mediante infiltraciones guiadas y viscosuplementación ambulatoria con recuperación el mismo día.",
   path: "/servicios/viscosuplementacion-para-rodilla",
-  image: "/vizcosuplementacion-rodillas.jpg",
+  image: "/servicio-viscosuplementacion-rodilla-medellin.jpg",
   imageAlt: "Infiltraciones médicas y viscosuplementación para rodilla en Medellín",
 });
 

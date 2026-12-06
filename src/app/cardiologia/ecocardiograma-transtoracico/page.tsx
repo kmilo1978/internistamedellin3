@@ -21,7 +21,7 @@ export const metadata: Metadata = buildPageMetadata({
   description:
     "Ultrasonido cardíaco no invasivo y sin radiación en Medellín para valorar válvulas, cavidades y fuerza de bombeo del corazón en 20 a 30 minutos.",
   path: "/cardiologia/ecocardiograma-transtoracico",
-  image: "/Pantalla de ultrasonido.jpg",
+  image: "/servicio-ecocardiograma-medellin.jpg",
   imageAlt: "Ecocardiograma transtorácico en Medellín con el Dr. Willmer Obregón",
 });
 

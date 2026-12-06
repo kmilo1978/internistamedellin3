@@ -19,6 +19,8 @@ export const metadata: Metadata = {
     description:
       "Consulta de medicina interna en Medellín con el Dr. Willmer Obregón. Control de hipertensión, diabetes, tiroides y enfermedades crónicas en citas de 60 min.",
     path: "/",
+    image: "/dr-willmer-obregon-hero.jpg",
+    imageAlt: "Dr. Willmer Obregón, médico internista en Medellín en su consultorio",
   }),
   robots: {
     index: true,
